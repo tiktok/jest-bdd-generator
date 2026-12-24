@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "packageName": "jest-bdd-generator",
+      "comment": "hotfix for gen-report command which raise an alert in mistake",
+      "type": "patch"
+    }
+  ],
+  "packageName": "jest-bdd-generator"
+}

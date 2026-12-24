@@ -69,13 +69,14 @@ export async function run<Opt extends Record<string, unknown>, Ret>(
     executables.map(async (_option) => {
       const res = await execute(_option);
 
-      if (typeof _option[OUTPUT_PARAM] === 'string') {
+      // somehow `res` became the boolean `true` instead of a string for `runTest`
+      if (typeof _option[OUTPUT_PARAM] === 'string' && typeof res === 'string') {
         const outputPath = path.dirname(_option[OUTPUT_PARAM]);
         if (!fs.existsSync(outputPath)) {
           fs.mkdirSync(outputPath);
         }
-
-        fs.writeFileSync(_option[OUTPUT_PARAM], res as string);
+        // `res` here must be [data] or string
+        fs.writeFileSync(_option[OUTPUT_PARAM], res);
       } else {
         console.log(res);
       }
